@@ -22,7 +22,7 @@ export function getEntitiesFactory(
 			const response = await fetch(url, { headers });
 			if (!response.ok) {
 				const body = await response.text();
-				console.error("Wikidata request failed", response.status, response.statusText, body);
+				console.error("Wikibase request failed", response.status, response.statusText, body);
 				continue;
 			}
 

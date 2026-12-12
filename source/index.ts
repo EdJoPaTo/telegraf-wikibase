@@ -2,7 +2,7 @@ import { Cache, TtlKeyValueInMemory } from "@edjopato/datastore";
 import { type Entity, type EntityId, isEntityId } from "wikibase-sdk";
 import { WikibaseEntityReader } from "wikidata-entity-reader";
 
-import { getEntitiesFactory } from "./wdk.ts";
+import { getEntitiesFactory } from "./wbk.ts";
 
 export type { WikibaseEntityReader } from "wikidata-entity-reader";
 
@@ -57,7 +57,7 @@ export type Options = {
 
 	/**
 	 * Store object which keeps the entities. Can be used to store more persistent than in memory. In
-	 * order to always use up to date wikidata entities use a store with ttl support.
+	 * order to always use up to date entities use a store with ttl support.
 	 */
 	readonly store?: Store<Entity>;
 
