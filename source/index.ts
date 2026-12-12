@@ -29,18 +29,6 @@ type Store<T> = {
 	readonly set: (key: string, value: T, ttl?: number) => MaybePromise<unknown>;
 };
 
-export type MiddlewareProperty = {
-	readonly allLocaleProgress: () => Promise<Record<string, number>>;
-	readonly availableLocales: (percentageOfLabelsRequired?: number) => Promise<readonly string[]>;
-	readonly localeProgress: (
-		languageCode?: string,
-		useBaseLanguageCode?: boolean,
-	) => Promise<number>;
-	readonly locale: (languageCode?: string) => string;
-	readonly reader: (keyOrEntityId: string, language?: string) => Promise<WikibaseEntityReader>;
-	readonly preload: (keysOrEntityIds: readonly string[]) => Promise<void>;
-};
-
 export type Options = {
 	/** Key under which the MiddlewareProperty can be accessed in the ctx. Defaults to ctx.wb */
 	readonly contextKey?: string;
@@ -224,29 +212,36 @@ export class TelegrafWikibase {
 
 			await this.preload([...this.#resourceKeys.values()]);
 
-			const middlewareProperty: MiddlewareProperty = {
-				reader: (key, language) => this.reader(key, language ?? userLang(ctx)),
-				preload: (keysOrEntityIds: readonly string[]) => this.preload(keysOrEntityIds),
-				allLocaleProgress: () => this.allLocaleProgress(),
-				availableLocales: (percentageOfLabelsRequired = 0.5) =>
-					this.availableLocales(percentageOfLabelsRequired),
-				localeProgress: (languageCode?: string, useBaseLanguageCode?: boolean) =>
-					this.localeProgress(languageCode ?? userLang(ctx), useBaseLanguageCode),
-				locale: (languageCode?: string) => {
-					if (languageCode && ctx.session) {
-						ctx.session.__wikibase_language_code = languageCode;
-						return languageCode;
-					}
-
-					return userLang(ctx);
-				},
-			};
+			const middlewareProperty = createMiddlewareProperty(this, ctx);
 
 			// @ts-expect-error key indexing an interface without key index
 			ctx[this.contextKey] = middlewareProperty;
 			return next();
 		};
 	}
+}
+
+export type MiddlewareProperty = ReturnType<typeof createMiddlewareProperty>;
+// eslint-disable-next-line @typescript-eslint/prefer-readonly-parameter-types
+function createMiddlewareProperty(twb: TelegrafWikibase, ctx: MinimalContext) {
+	return {
+		allLocaleProgress: () => twb.allLocaleProgress(),
+		availableLocales: (percentageOfLabelsRequired?: number) =>
+			twb.availableLocales(percentageOfLabelsRequired),
+		localeProgress: (languageCode?: string, useBaseLanguageCode?: boolean) =>
+			twb.localeProgress(languageCode ?? userLang(ctx), useBaseLanguageCode),
+		locale(languageCode?: string): string {
+			if (languageCode && ctx.session) {
+				ctx.session.__wikibase_language_code = languageCode;
+				return languageCode;
+			}
+
+			return userLang(ctx);
+		},
+		preload: (keysOrEntityIds: readonly string[]) => twb.preload(keysOrEntityIds),
+		reader: (keyOrEntityId: string, languageCode?: string) =>
+			twb.reader(keyOrEntityId, languageCode ?? userLang(ctx)),
+	} as const;
 }
 
 // eslint-disable-next-line @typescript-eslint/prefer-readonly-parameter-types
