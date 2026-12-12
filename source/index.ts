@@ -225,20 +225,20 @@ export class TelegrafWikibase {
 			await this.preload([...this.#resourceKeys.values()]);
 
 			const middlewareProperty: MiddlewareProperty = {
-				reader: (key, language) => this.reader(key, language ?? this._lang(ctx)),
+				reader: (key, language) => this.reader(key, language ?? userLang(ctx)),
 				preload: (keysOrEntityIds: readonly string[]) => this.preload(keysOrEntityIds),
 				allLocaleProgress: () => this.allLocaleProgress(),
 				availableLocales: (percentageOfLabelsRequired = 0.5) =>
 					this.availableLocales(percentageOfLabelsRequired),
 				localeProgress: (languageCode?: string, useBaseLanguageCode?: boolean) =>
-					this.localeProgress(languageCode ?? this._lang(ctx), useBaseLanguageCode),
+					this.localeProgress(languageCode ?? userLang(ctx), useBaseLanguageCode),
 				locale: (languageCode?: string) => {
 					if (languageCode && ctx.session) {
 						ctx.session.__wikibase_language_code = languageCode;
 						return languageCode;
 					}
 
-					return this._lang(ctx);
+					return userLang(ctx);
 				},
 			};
 
@@ -247,10 +247,9 @@ export class TelegrafWikibase {
 			return next();
 		};
 	}
+}
 
-	/** Get the users language code. */
-	// eslint-disable-next-line @typescript-eslint/prefer-readonly-parameter-types
-	private _lang(ctx: MinimalContext): string {
-		return ctx.session?.__wikibase_language_code ?? ctx.from?.language_code ?? "en";
-	}
+// eslint-disable-next-line @typescript-eslint/prefer-readonly-parameter-types
+function userLang(ctx: MinimalContext): string {
+	return ctx.session?.__wikibase_language_code ?? ctx.from?.language_code ?? "en";
 }
