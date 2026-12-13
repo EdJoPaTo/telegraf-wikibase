@@ -239,6 +239,7 @@ function createMiddlewareProperty(twb: TelegrafWikibase, ctx: MinimalContext) {
 			return userLang(ctx);
 		},
 		preload: (keysOrEntityIds: readonly string[]) => twb.preload(keysOrEntityIds),
+		entityIdFromKey: (keyOrEntityId: string) => twb.entityIdFromKey(keyOrEntityId),
 		reader: (keyOrEntityId: string, languageCode?: string) =>
 			twb.reader(keyOrEntityId, languageCode ?? userLang(ctx)),
 	} as const;

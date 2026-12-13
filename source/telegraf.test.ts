@@ -161,6 +161,16 @@ await test("Telegraf", async (t) => {
 	);
 
 	await macro(
+		"get entityIdFromKey works",
+		{},
+		() => {},
+		(ctx) => {
+			const id = ctx.wb.entityIdFromKey("human");
+			strictEqual(id, "Q5");
+		},
+	);
+
+	await macro(
 		"get reader works",
 		{},
 		() => {},
