@@ -224,6 +224,9 @@ export class TelegrafWikibase {
 export type MiddlewareProperty = ReturnType<typeof createMiddlewareProperty>;
 // eslint-disable-next-line @typescript-eslint/prefer-readonly-parameter-types
 function createMiddlewareProperty(twb: TelegrafWikibase, ctx: MinimalContext) {
+	function reader(keyOrEntityId: string, languageCode?: string) {
+		return twb.reader(keyOrEntityId, languageCode ?? userLang(ctx));
+	}
 	return {
 		allLocaleProgress: () => twb.allLocaleProgress(),
 		availableLocales: (percentageOfLabelsRequired?: number) =>
@@ -240,8 +243,12 @@ function createMiddlewareProperty(twb: TelegrafWikibase, ctx: MinimalContext) {
 		},
 		preload: (keysOrEntityIds: readonly string[]) => twb.preload(keysOrEntityIds),
 		entityIdFromKey: (keyOrEntityId: string) => twb.entityIdFromKey(keyOrEntityId),
-		reader: (keyOrEntityId: string, languageCode?: string) =>
-			twb.reader(keyOrEntityId, languageCode ?? userLang(ctx)),
+		reader,
+		/** Shortcut for `(await wb.reader()).label()` */
+		async label(keyOrEntityId: string, languageCode?: string) {
+			const r = await reader(keyOrEntityId, languageCode);
+			return r.label();
+		},
 	} as const;
 }
 

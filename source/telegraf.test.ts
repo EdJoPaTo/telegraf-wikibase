@@ -181,6 +181,16 @@ await test("Telegraf", async (t) => {
 	);
 
 	await macro(
+		"get label works",
+		{},
+		() => {},
+		async (ctx) => {
+			const label = await ctx.wb.label("human");
+			strictEqual(label, "Q5");
+		},
+	);
+
+	await macro(
 		"localeProgress available",
 		{},
 		() => {},
