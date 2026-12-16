@@ -1,6 +1,6 @@
 {
 	"name": "telegraf-wikibase",
-	"version": "0.15.1",
+	"version": "0.16.0",
 	"description": "Telegraf Middleware to use Wikibase entities (like Wikidata ones) in your users language",
 	"keywords": [
 		"grammy",
