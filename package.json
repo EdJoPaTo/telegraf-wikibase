@@ -32,7 +32,7 @@
 		"test": "rm -rf ./dist && tsc --noEmit && oxlint && oxfmt --check && c8 --all node --enable-source-maps --test"
 	},
 	"dependencies": {
-		"@edjopato/datastore": "^0.7.0",
+		"@edjopato/datastore": "^0.8.0",
 		"array-filter-unique": "^3.0.2",
 		"js-yaml": "^5.0.0",
 		"tableize-object": "^0.1.0",

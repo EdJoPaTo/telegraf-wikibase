@@ -87,21 +87,17 @@ export class TelegrafWikibase {
 			options.userAgent ?? DEFAULT_USER_AGENT,
 		);
 
-		this.#entityCache = new Cache<EntityId, Entity>(
-			{
-				bulkQuery(ids) {
-					if (options.logQueriedEntityIds) {
-						console.log("TelegrafWikibase getEntities", ids.length, ids);
-					}
+		this.#entityCache = new Cache<EntityId, Entity>({
+			store,
+			ttl: this.ttl,
+			query(ids) {
+				if (options.logQueriedEntityIds) {
+					console.log("TelegrafWikibase getEntities", ids.length, ids);
+				}
 
-					return getEntities(ids);
-				},
+				return getEntities(ids);
 			},
-			{
-				store,
-				ttl: this.ttl,
-			},
-		);
+		});
 	}
 
 	addResourceKeys(resourceKeys: Readonly<Record<string, EntityId>>): void {
