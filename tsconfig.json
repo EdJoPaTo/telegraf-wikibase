@@ -3,7 +3,7 @@
 		"declaration": true,
 		"erasableSyntaxOnly": true,
 		"exactOptionalPropertyTypes": true,
-		"module": "node18",
+		"module": "node20",
 		"moduleDetection": "force",
 		"noEmitOnError": true,
 		"noFallthroughCasesInSwitch": true,
@@ -17,7 +17,7 @@
 		"rewriteRelativeImportExtensions": true,
 		"rootDir": "./source",
 		"skipLibCheck": true,
-		"target": "es2022", // Node.js 18
+		"target": "es2024", // Node.js 22
 		"types": ["node"],
 		"verbatimModuleSyntax": true
 	}

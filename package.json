@@ -40,7 +40,7 @@
 		"wikidata-entity-reader": "^6.0.0"
 	},
 	"devDependencies": {
-		"@types/node": "^18.19.3",
+		"@types/node": "^22.20.8",
 		"c8": "^12.0.0",
 		"grammy": "^1.2.0",
 		"oxfmt": "^0.82.0",
@@ -50,6 +50,6 @@
 		"typescript": "^7.0.2"
 	},
 	"engines": {
-		"node": ">=18"
+		"node": ">=22"
 	}
 }
